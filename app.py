@@ -129,7 +129,7 @@ with tabs[3]:
     tm, raw_counts = core.transition_matrix(data["emotion"].tolist(), classes)
     fig5 = px.imshow(tm, text_auto=".2f", color_continuous_scale="Purples", zmin=0, zmax=1, labels=dict(x="next clip", y="current clip", color="P(next | current)"))
     fig5.update_layout(height=620, title="Emotion transition probabilities (row = current emotion)"); st.plotly_chart(fig5, use_container_width=True)
-    off = tm.copy(); np.fill_diagonal(off.values, 0); rawm = pd.DataFrame(raw_counts, index=classes, columns=classes); np.fill_diagonal(rawm.values, 0)
+    raw_array = np.array(raw_counts, copy=True); np.fill_diagonal(raw_array, 0); rawm = pd.DataFrame(raw_array, index=classes, columns=classes)
     top = rawm.stack().sort_values(ascending=False).head(5)
     st.markdown("**Most frequent emotion changes:** " + " · ".join(f"{a} → {b} ({int(n)})" for (a, b), n in top.items() if n > 0))
     st.caption("Rows with very few clips are noisy. The model leans towards neutral, so most transitions involve it.")
