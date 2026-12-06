@@ -1,41 +1,14 @@
 {
- "config": "MLP-Tuned | labse-mean [abl: tuned]",
- "selected_by": "best mean validation macro-F1 (human 12-class) among single-encoder mean-pooled models",
+ "config": "MLP-Balanced | labse-mean [abl: sampler]",
+ "operating_point": "middle (accuracy while keeping 75% of best validation macro-F1), selected on validation episodes",
  "encoder": "sentence-transformers/LaBSE",
  "encoder_revision": "836121a0533e5664b21c7aacc5d22951f2b8b25b",
- "pooling": "mean of last_hidden_state over attention mask (NOT the model's pooler output)",
+ "pooling": "mean of last_hidden_state over the attention mask",
  "max_len": 160,
- "text_column": "transcript (the app's input column; the model was trained on corrected human_transcript)",
- "normalisation": "x = (embedding - mu) / sd, mu/sd stored in the checkpoint",
- "classifier": {
-  "kind": "mlp",
-  "hidden": [
-   256,
-   128
-  ],
-  "dropout": 0.3,
-  "layers": "Linear-GELU-Dropout per hidden size, then Linear(n_classes)"
- },
- "prediction": "label = argmax(softmax(logits))",
- "logit_adjust_tau": 0.0,
- "classes": [
-  "sad",
-  "happy",
-  "disgust",
-  "surprise",
-  "fear",
-  "anger",
-  "contempt",
-  "sarcastic",
-  "neutral",
-  "excited",
-  "sympathetic",
-  "hopeful"
- ],
- "validation_macroF1_seed0": 0.1927,
- "test_macroF1_12cls_seed0": 0.1825,
- "notes": [
-  "Embeddings during training were computed in fp16 on GPU; on CPU use float32 (bf16 changes the vectors slightly).",
-  "make_model in the app must build the hidden sizes listed here (v3 may differ from the v2 512-256 MLP)."
- ]
+ "classifier": {"kind": "mlp", "hidden": [512, 256], "dropout": 0.3},
+ "logit_adjust_tau": -0.25,
+ "test_metrics_seed0": {"accuracy": "60%", "macro_F1_12cls": 0.15, "UAR_12cls": 0.14, "macro_F1_7cls": 0.21,
+                        "always_neutral_accuracy": "66%", "always_neutral_macro_F1": 0.07},
+ "notes": ["Replaces the stale model_card.json from the notebook (it described the MLP-Tuned model with tau 0).",
+           "Embeddings were computed in fp16 on GPU during training; the app uses float32 on CPU (tiny numerical difference)."]
 }
