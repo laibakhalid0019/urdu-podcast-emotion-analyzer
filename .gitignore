@@ -1,0 +1,4 @@
+*.csv
+*.mp3
+*.xlsx
+__pycache__/

@@ -1,0 +1,8 @@
+{
+ "12-class accuracy": "60%",
+ "12-class macro-F1": "0.15",
+ "12-class UAR": "0.14",
+ "7-class macro-F1": "0.21",
+ "always-'neutral' accuracy (reference)": "66%",
+ "always-neutral macro-F1 (reference)": "0.07"
+}
